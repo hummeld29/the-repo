@@ -61,35 +61,41 @@ def main():
     if not original_records:
         print("Inventory is empty.")
         return
-
-    target = input("Enter the target ID: ").strip()
-    choice = input("lin or bin? ").strip().lower()
+    print("Welcome to the Robotics Inventory Search Program")
     print("*" * 36)
+    
     print("Search result")
+    while True:
+        target = input("Enter the target ID (or 'exit' to quit): ").strip()
+        if target.lower() == "exit":
+            break
 
-    if choice == "lin":
-        unsorted_ids = [row[0] for row in original_records]
-        idx, attempts = linear_search(unsorted_ids, target)
-        if idx != -1:
-            print(f"Target found at index {idx} (unsorted) with {attempts} attempts")
-            print(original_records[idx])
+        choice = input("lin or bin? ").strip().lower()
+        print("*" * 36)
+        print("Search result")
+
+        if choice == "lin":
+            idx, attempts = linear_search([row[0] for row in original_records], target)
+            if idx != -1:
+                print(f"Target found at index {idx} (unsorted) with {attempts} attempts")
+                print(original_records[idx])
+            else:
+                print(f"Target not found with {attempts} attempts")
+
+        elif choice == "bin":
+            sorted_records = bubble_sort_by_id(original_records)
+            sorted_ids = [row[0] for row in sorted_records]
+            idx, attempts = binary_search(sorted_ids, target)
+            if idx != -1:
+                print(f"Target found at index {idx} (sorted) with {attempts} attempts")
+                print(sorted_records[idx])
+            else:
+                print(f"Target not found with {attempts} attempts")
+
         else:
-            print(f"Target not found with {attempts} attempts")
+            print("Invalid choice. Enter 'lin' or 'bin'.")
 
-    elif choice == "bin":
-        sorted_records = bubble_sort_by_id(original_records)
-        sorted_ids = [row[0] for row in sorted_records]
-        idx, attempts = binary_search(sorted_ids, target)
-        if idx != -1:
-            print(f"Target found at index {idx} (sorted) with {attempts} attempts")
-            print(sorted_records[idx])
-        else:
-            print(f"Target not found with {attempts} attempts")
-
-    else:
-        print("Invalid choice")
-
-    print("*" * 36)
+        print("*" * 36)
 
 
 if __name__ == "__main__":
